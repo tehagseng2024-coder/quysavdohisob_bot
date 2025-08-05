@@ -1,0 +1,22 @@
+import os
+from aiogram import Bot, Dispatcher, types
+from aiogram.utils import executor
+from dotenv import load_dotenv
+
+# .env fayldan token va admin ID ni olish
+load_dotenv()
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+ADMIN_ID = int(os.getenv("ADMIN_ID"))
+
+# Bot va dispatcher
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher(bot)
+
+# Boshlang'ich handler
+@dp.message_handler(commands=["start"])
+async def start_handler(message: types.Message):
+    await message.reply("Bot muvaffaqiyatli ishlayapti ✅")
+
+# Botni ishga tushurish
+if __name__ == "__main__":
+    executor.start_polling(dp)
